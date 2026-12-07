@@ -175,7 +175,8 @@ internal sealed class ProtocolDocument
             !item.IsStructure && !field.MinBytes.HasValue && !field.MaxBytes.HasValue && field.LengthFrom is { } length &&
             item.Fields.Any(candidate => candidate.Name == length && !MessageCodec.HasNumericRange(candidate))))) return 13;
         if (items.Any(item => item.Fields.Any(field => field.Ranges is { Count: > 0 } ||
-            item.IsStructure && field.LengthFrom is { } source &&
+            item.IsStructure && !field.MinBytes.HasValue && !field.MaxBytes.HasValue &&
+            field.LengthFrom is { } source &&
             item.Fields.Any(candidate => candidate.Name == source && !MessageCodec.HasNumericRange(candidate))))) return 12;
         if (items.Any(item => item.Fields.Any(field => field.Identify))) return 11;
         if (items.Any(item => item.IsEnum || item.Fields.Any(field => field.EnumType is not null))) return 10;
