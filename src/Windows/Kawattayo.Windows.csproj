@@ -13,7 +13,7 @@
     <ProjectReference Include="../Core/Kawattayo.Core.csproj" />
     <InternalsVisibleTo Include="Kawattayo.Avalonia" />
     <InternalsVisibleTo Include="Kawattayo.Watch" />
-    <InternalsVisibleTo Include="Kawattayo.Communication" />
+    <InternalsVisibleTo Include="CommBench" />
     <InternalsVisibleTo Include="Kawattayo.TestWorkspace" />
     <InternalsVisibleTo Include="Kawattayo-cli" />
     <InternalsVisibleTo Include="Kawattayo.Core.Tests" />
