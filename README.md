@@ -1,0 +1,3 @@
+# ToolCore
+Core、Windows入出力・SQLite、TrafficLab.Coreの通信定義とコーデック、およびAvalonia共通部品を管理します。
+各アプリ固有の画面や利用者データは置きません。共有の変更を試験してから、各アプリの参照コミットを更新します。

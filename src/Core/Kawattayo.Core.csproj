@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Kawattayo.Windows" />
+    <InternalsVisibleTo Include="Kawattayo.Avalonia" />
+    <InternalsVisibleTo Include="Kawattayo.Watch" />
+    <InternalsVisibleTo Include="Kawattayo.Communication" />
+    <InternalsVisibleTo Include="Kawattayo.TestWorkspace" />
+    <InternalsVisibleTo Include="Kawattayo-cli" />
+    <InternalsVisibleTo Include="Kawattayo.Core.Tests" />
+    <InternalsVisibleTo Include="Kawattayo.ReplayBenchmark" />
+  </ItemGroup>
+</Project>

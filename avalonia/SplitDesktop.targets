@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.3.0</Version>
+    <ApplicationIcon>$(MSBuildThisFileDirectory)../src/Assets/folder-bell.ico</ApplicationIcon>
+    <ApplicationManifest>$(MSBuildThisFileDirectory)app.manifest</ApplicationManifest>
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Win32" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Skia" Version="12.1.4" />
+    <PackageReference Include="Avalonia.HarfBuzz" Version="12.1.4" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.4" />
+    <PackageReference Condition="'$(DesktopFeature)' == 'Communication'" Include="Dock.Model.Avalonia" Version="12.1.0.13" />
+    <PackageReference Condition="'$(DesktopFeature)' == 'Communication'" Include="Dock.Avalonia.Themes.Fluent" Version="12.1.0.13" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/Windows/Kawattayo.Windows.csproj" />
+    <ProjectReference Condition="'$(DesktopFeature)' == 'Communication'" Include="$(MSBuildThisFileDirectory)../src/TrafficLab/src/Core/TrafficLab.Core.csproj" />
+    <Compile Include="$(MSBuildThisFileDirectory)Bootstrap/SplitDesktopEntry.cs;$(MSBuildThisFileDirectory)Bootstrap/DesktopIdentity.cs;$(MSBuildThisFileDirectory)Bootstrap/StandaloneDesktopSettings.cs;$(MSBuildThisFileDirectory)Platform/*.cs;$(MSBuildThisFileDirectory)EmbeddedLicenses.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Collection/CheckpointCreateWindow.cs;$(MSBuildThisFileDirectory)Collection/CheckpointLabels.cs" Condition="'$(DesktopFeature)' != 'Communication'" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../src/Assets/collector.ico" LogicalName="collector.ico" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../src/Assets/*-caption.png" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="$(MSBuildThisFileDirectory)../src/Assets/folder-bell.ico" LogicalName="folder-bell.ico" />
+  </ItemGroup>
+  <Import Project="$(MSBuildThisFileDirectory)EmbeddedLicenses.targets" />
+</Project>
