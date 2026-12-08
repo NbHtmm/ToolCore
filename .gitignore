@@ -1,4 +1,5 @@
-/build/
+**/build/
+**/publish/
 **/bin/
 **/obj/
 .vs/

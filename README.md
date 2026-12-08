@@ -17,3 +17,11 @@ dotnet build src/Windows/Kawattayo.Windows.csproj -c Release
 dotnet build src/TrafficLab/src/Core/TrafficLab.Core.csproj -c Release
 dotnet test tests/Unit/ToolCore.Tests.csproj -c Release -p:KawattayoLocalRestore=true
 ```
+
+### 出力先
+
+- 各プロジェクトの `build/`：復元・コンパイル時の中間ファイル。リポジトリ直下の `build/` は試験や配布パッケージ組み立ての作業領域にも使用します。
+- 各プロジェクトの `bin/`：通常ビルドの EXE・DLL。
+- `dotnet publish` を直接実行した場合の出力先は、対象プロジェクトの `publish/<構成>/<フレームワーク>/<RID>/` です（RID 未指定時は RID の階層なし）。ToolCore 自体にデスクトップ配布用のスクリプトはありません。
+
+生成物は Git に登録しません。

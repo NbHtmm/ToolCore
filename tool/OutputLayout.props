@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <!-- Keep NuGet restore, generated source and compiler intermediates under build/. -->
+    <BaseIntermediateOutputPath Condition="'$(BaseIntermediateOutputPath)' == ''">build/</BaseIntermediateOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/build/**;**/bin/**;**/obj/**;**/publish/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(KawattayoLocalRestore)' == 'true'">
+    <NuGetLockFilePath>$(BaseIntermediateOutputPath)packages.sdk.lock.json</NuGetLockFilePath>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <RestoreLockedMode>false</RestoreLockedMode>
+  </PropertyGroup>
+</Project>

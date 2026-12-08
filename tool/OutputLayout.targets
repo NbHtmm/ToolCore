@@ -1,0 +1,6 @@
+<Project>
+  <!-- Move only the SDK's default publish directory; explicit publish destinations still win. -->
+  <PropertyGroup Condition="'$(UseArtifactsOutput)' != 'true' And ('$(PublishDir)' == '' Or '$(PublishDir)' == '$(OutputPath)$(PublishDirName)\' Or '$(PublishDir)' == '$(OutputPath)$(RuntimeIdentifier)\$(PublishDirName)\')">
+    <PublishDir>$(MSBuildProjectDirectory)/publish/$(Configuration)/$(TargetFramework)/$(RuntimeIdentifier)/</PublishDir>
+  </PropertyGroup>
+</Project>
